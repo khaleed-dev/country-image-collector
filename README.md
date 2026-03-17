@@ -1,0 +1,1 @@
+# country-image-collector
