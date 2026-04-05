@@ -79,7 +79,7 @@ export function CityRow({
           <button
             onClick={onRemove}
             className="p-1.5 rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
-            title="Remove city"
+            title="Remove place"
           >
             <Trash className="w-3.5 h-3.5" />
           </button>

@@ -6,7 +6,9 @@ const SERPER_ENDPOINT = "https://google.serper.dev/images";
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { query, num = 20, safeSearch = true } = body;
+    const { query, num = 20, safeSearch = true, hl = "en" } = body;
+
+    const gl = hl === "ar" ? "sa" : "us";
 
     const response = await fetch(SERPER_ENDPOINT, {
       method: "POST",
@@ -16,8 +18,8 @@ export async function POST(request: NextRequest) {
       },
       body: JSON.stringify({
         q: query,
-        gl: "us",
-        hl: "en",
+        gl,
+        hl,
         num,
         tbs: "itp:photo,isz:l",
         ...(safeSearch ? { safe: "active" } : {}),

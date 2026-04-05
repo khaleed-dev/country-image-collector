@@ -43,7 +43,29 @@ export function SearchOptionsPanel({ options, onChange }: Props) {
                 className="w-full px-3 py-2 text-sm rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none"
               />
               <p className="mt-1 text-xs text-neutral-500">
-                Use {"{city}"} and {"{country}"} as placeholders
+                Use {"{place}"} and {"{country}"} as placeholders
+              </p>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-400 mb-1.5">
+                Search Language
+              </label>
+              <select
+                value={options.searchLanguage}
+                onChange={(e) =>
+                  onChange({
+                    ...options,
+                    searchLanguage: e.target.value as "en" | "ar",
+                  })
+                }
+                className="w-full px-3 py-2 text-sm rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none"
+              >
+                <option value="en">English</option>
+                <option value="ar">العربية (Arabic)</option>
+              </select>
+              <p className="mt-1 text-xs text-neutral-500">
+                Use Arabic to search with Arabic place names
               </p>
             </div>
 

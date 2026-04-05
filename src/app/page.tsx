@@ -30,7 +30,7 @@ export default function Home() {
     );
 
     if (allCities.length === 0) {
-      toast("info", "No cities to search. Add some first!");
+      toast("info", "No places to search. Add some first!");
       return;
     }
 
@@ -47,7 +47,8 @@ export default function Home() {
           city.aspectRatio,
           store.searchOptions.queryTemplate,
           store.searchOptions.safeSearch,
-          store.searchOptions.resultsPerCall
+          store.searchOptions.resultsPerCall,
+          store.searchOptions.searchLanguage
         );
         store.setSearchResults(country.id, city.id, results, city.imageCount);
         successCount++;
@@ -151,7 +152,7 @@ export default function Home() {
               </span>
               <span className="text-neutral-300 dark:text-neutral-600">|</span>
               <span>
-                {totalCities} {totalCities === 1 ? "city" : "cities"}
+                {totalCities} {totalCities === 1 ? "place" : "places"}
               </span>
               {totalSelected > 0 && (
                 <>
@@ -219,7 +220,7 @@ export default function Home() {
               No countries yet
             </h2>
             <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-6 max-w-md">
-              Add a country to get started. Then add cities to search for beautiful tourism images.
+              Add a country to get started. Then add places (cities, landmarks, parks...) to search for beautiful tourism images.
             </p>
             <button
               onClick={() => setShowAddCountry(true)}

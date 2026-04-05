@@ -1,4 +1,4 @@
-import { SerperImage, City } from "@/types";
+import { SerperImage, City, SearchLanguage } from "@/types";
 
 function generateImageId(): string {
   return Math.random().toString(36).substring(2, 11);
@@ -45,21 +45,23 @@ function sortByResolution(images: SerperImage[]): SerperImage[] {
 }
 
 export async function searchCityImages(
-  cityName: string,
+  placeName: string,
   countryName: string,
   aspectRatio: City["aspectRatio"],
   queryTemplate: string,
   safeSearch: boolean,
-  num: number
+  num: number,
+  searchLanguage: SearchLanguage = "en"
 ): Promise<SerperImage[]> {
   const query = queryTemplate
-    .replace("{city}", cityName)
+    .replace("{place}", placeName)
+    .replace("{city}", placeName)
     .replace("{country}", countryName);
 
   const response = await fetch("/api/search", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ query, num, safeSearch }),
+    body: JSON.stringify({ query, num, safeSearch, hl: searchLanguage }),
   });
 
   if (!response.ok) {

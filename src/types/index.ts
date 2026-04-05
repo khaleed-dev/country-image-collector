@@ -27,10 +27,13 @@ export interface SerperImage {
   link: string;
 }
 
+export type SearchLanguage = "en" | "ar";
+
 export interface SearchOptions {
   queryTemplate: string;
   safeSearch: boolean;
   resultsPerCall: number;
+  searchLanguage: SearchLanguage;
 }
 
 export interface AppState {
@@ -41,7 +44,8 @@ export interface AppState {
 
 export const DEFAULT_SEARCH_OPTIONS: SearchOptions = {
   queryTemplate:
-    "{city} {country} tourism famous places beautiful landscape photography",
+    "{place} {country} tourism beautiful landscape photography",
   safeSearch: true,
   resultsPerCall: 20,
+  searchLanguage: "en",
 };

@@ -38,15 +38,15 @@ export function CountryCard({
   onSetCitySearching,
   onSetCitySearchError,
 }: Props) {
-  const [newCityName, setNewCityName] = useState("");
-  const [showAddCity, setShowAddCity] = useState(false);
+  const [newPlaceName, setNewPlaceName] = useState("");
+  const [showAddPlace, setShowAddPlace] = useState(false);
 
-  const handleAddCity = () => {
-    const name = newCityName.trim();
+  const handleAddPlace = () => {
+    const name = newPlaceName.trim();
     if (!name) return;
     onAddCity(name);
-    setNewCityName("");
-    setShowAddCity(false);
+    setNewPlaceName("");
+    setShowAddPlace(false);
   };
 
   const handleSearchCity = async (city: City) => {
@@ -58,7 +58,8 @@ export function CountryCard({
         city.aspectRatio,
         searchOptions.queryTemplate,
         searchOptions.safeSearch,
-        searchOptions.resultsPerCall
+        searchOptions.resultsPerCall,
+        searchOptions.searchLanguage
       );
       onSetSearchResults(city.id, results, city.imageCount);
       toast(
@@ -97,7 +98,7 @@ export function CountryCard({
 
         <span className="text-xs text-neutral-500 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded-full">
           {country.cities.length}{" "}
-          {country.cities.length === 1 ? "city" : "cities"}
+          {country.cities.length === 1 ? "place" : "places"}
         </span>
 
         <div className="ml-auto flex items-center gap-2">
@@ -122,9 +123,9 @@ export function CountryCard({
       {/* Content */}
       {!country.isCollapsed && (
         <div className="p-4 space-y-3">
-          {country.cities.length === 0 && !showAddCity && (
+          {country.cities.length === 0 && !showAddPlace && (
             <p className="text-sm text-neutral-500 dark:text-neutral-400 text-center py-4">
-              No cities yet. Add one to get started.
+              No places yet. Add a city, landmark, or attraction to get started.
             </p>
           )}
 
@@ -141,35 +142,35 @@ export function CountryCard({
             />
           ))}
 
-          {/* Add city */}
-          {showAddCity ? (
+          {/* Add place */}
+          {showAddPlace ? (
             <div className="flex items-center gap-2">
               <input
                 type="text"
-                value={newCityName}
-                onChange={(e) => setNewCityName(e.target.value)}
+                value={newPlaceName}
+                onChange={(e) => setNewPlaceName(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") handleAddCity();
+                  if (e.key === "Enter") handleAddPlace();
                   if (e.key === "Escape") {
-                    setShowAddCity(false);
-                    setNewCityName("");
+                    setShowAddPlace(false);
+                    setNewPlaceName("");
                   }
                 }}
-                placeholder="City name..."
+                placeholder="Place name (e.g. Hagia Sophia, Gobustan Park...)"
                 autoFocus
                 className="flex-1 px-3 py-2 text-sm rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none"
               />
               <button
-                onClick={handleAddCity}
-                disabled={!newCityName.trim()}
+                onClick={handleAddPlace}
+                disabled={!newPlaceName.trim()}
                 className="px-4 py-2 text-sm font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 Add
               </button>
               <button
                 onClick={() => {
-                  setShowAddCity(false);
-                  setNewCityName("");
+                  setShowAddPlace(false);
+                  setNewPlaceName("");
                 }}
                 className="px-3 py-2 text-sm rounded-lg border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors"
               >
@@ -178,11 +179,11 @@ export function CountryCard({
             </div>
           ) : (
             <button
-              onClick={() => setShowAddCity(true)}
+              onClick={() => setShowAddPlace(true)}
               className="flex items-center gap-2 px-3 py-2 text-sm text-neutral-600 dark:text-neutral-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-white dark:hover:bg-neutral-800 rounded-lg transition-colors w-full"
             >
               <Plus className="w-4 h-4" />
-              Add City
+              Add Place
             </button>
           )}
         </div>
